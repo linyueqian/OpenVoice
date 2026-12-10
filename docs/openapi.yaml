@@ -87,7 +87,7 @@ paths:
               additionalProperties: false
               properties:
                 text: { type: string, minLength: 1, maxLength: 2000 }
-                language: { type: string, default: auto, description: "BCP-47; sent to the server as its language name (English, Chinese, ...)" }
+                language: { type: string, default: auto, pattern: "^[a-zA-Z]{2,8}(-[a-zA-Z0-9]{1,8})*$", description: "BCP-47; sent to the server as its language name (English, Chinese, ...)" }
                 voice: { type: string, pattern: "^[A-Za-z0-9_-]{0,64}$", description: "The server's voice name; empty for its default" }
       responses:
         "200":
@@ -425,6 +425,6 @@ components:
           properties:
             code:
               type: string
-              enum: [bad_request, unsupported_option, unauthorized, forbidden_origin, upload_timeout, audio_too_long, bad_audio, rate_limited, asr_failed, backend_unavailable, mt_failed, internal]
+              enum: [bad_request, unsupported_option, unauthorized, forbidden_origin, upload_timeout, audio_too_long, bad_audio, rate_limited, asr_failed, backend_unavailable, mt_failed, speak_off, text_too_long, tts_failed, internal]
             message: { type: string }
             retryable: { type: boolean }

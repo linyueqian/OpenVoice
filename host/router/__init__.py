@@ -67,7 +67,8 @@ def load():
         routes["asr_fast"] = route("ASR_FAST", "http://127.0.0.1:8103", "Qwen3-ASR-1.7B-4bit")
     # Embedding model for the user's notes (host/sessions/notes.py); used only when OPENVOICE_NOTES is set.
     routes["embed"] = route("EMBED", "http://127.0.0.1:8106", "Qwen/Qwen3-Embedding-0.6B")
-    # Speech output (Labs until Speak): a /v1/audio/speech server such as vLLM-Omni. Only when set: no local default yet.
-    if env("OPENVOICE_TTS_URL", "none") not in ("", "none"):
+    # Speech output (Labs until Speak): a /v1/audio/speech server such as vLLM-Omni. Only with Labs on and a URL set (no
+    # local default yet): with Labs off, its settings and key do nothing.
+    if env("OPENVOICE_LABS") == "1" and env("OPENVOICE_TTS_URL", "none") not in ("", "none"):
         routes["tts"] = route("TTS", "", "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice")
     return routes
